@@ -1,0 +1,181 @@
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.players-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 15px;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.player-info.active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.player-symbol {
+  font-size: 2rem;
+}
+
+.player-name {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.turn-indicator {
+  background: #4CAF50;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.vs {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0 1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  background: white;
+}
+
+.cell-available:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.cell-x {
+  color: #e74c3c;
+}
+
+.cell-o {
+  color: #3498db;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.game-status {
+  text-align: center;
+}
+
+.winner-message, .draw-message, .current-turn {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.winner-message {
+  color: #f1c40f;
+  animation: celebrate 1s ease-in-out;
+}
+
+.draw-message {
+  color: #95a5a6;
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.game-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.return-button, .new-game-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.return-button:hover, .new-game-button:hover {
+  background: white;
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .players-info {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .cell {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+  
+  .game-actions {
+    flex-direction: column;
+  }
+}
